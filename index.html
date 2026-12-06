@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101a31">
+<title>A Lenda de Mía — 8-bit</title>
+<style>
+:root{color-scheme:dark;--cream:#f8e6ad;--gold:#ffcc5e;--ink:#121a2b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101729;color:var(--cream);font-family:ui-monospace,"Courier New",monospace;touch-action:none}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#344568 0,#1d2944 42%,#0e1525 100%)}
+.shell{width:min(100vw,133.333vh);height:min(100vh,75vw);display:grid;place-items:center;position:relative;padding:clamp(8px,2.4vw,25px)}
+.frame{width:100%;height:100%;padding:clamp(7px,1.4vw,15px);border:3px solid #8794a9;border-radius:20px;background:linear-gradient(145deg,#59647a,#222b40 22%,#101728 60%,#47536b);box-shadow:0 20px 55px #0009,inset 0 2px 3px #ffffff55,inset 0 -4px 8px #0009;position:relative}
+.frame:before{content:"";position:absolute;inset:5px;border:1px solid #d5e0e73b;border-radius:13px;pointer-events:none}
+.screen{width:100%;height:100%;overflow:hidden;background:#101a31;position:relative;border:4px solid #080e1a;box-shadow:inset 0 0 0 2px #c5d6d633;}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.label{position:absolute;top:3px;left:50%;transform:translateX(-50%);font:700 8px/1 ui-monospace,monospace;letter-spacing:2px;color:#cad2df;opacity:.72;text-shadow:0 1px #000;white-space:nowrap;z-index:2}
+.hint{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);font-size:clamp(9px,1.1vw,12px);letter-spacing:.08em;color:#d4d8e1;opacity:.76;white-space:nowrap;text-shadow:0 2px 5px #000}
+.touch-ui{display:none;position:absolute;inset:0;pointer-events:none;z-index:3}.pad,.actions{position:absolute;bottom:5%;pointer-events:auto;touch-action:none}.pad{left:4%;width:112px;height:112px}.actions{right:4%;width:132px;height:108px}.tbtn{position:absolute;border:2px solid #fff8;border-radius:50%;background:#172440b8;color:#fff;font:bold 17px ui-monospace,monospace;display:grid;place-items:center;box-shadow:0 3px 0 #0008;user-select:none;-webkit-user-select:none}.tbtn:active,.tbtn.down{background:#d09347cc;transform:scale(.94)}.up{width:38px;height:38px;left:37px;top:0}.down{width:38px;height:38px;left:37px;bottom:0}.left{width:38px;height:38px;left:0;top:37px}.right{width:38px;height:38px;right:0;top:37px}.attack{width:54px;height:54px;right:0;bottom:0;background:#a93e54cc}.interact{width:43px;height:43px;left:0;bottom:5px;font-size:13px;background:#416c9ccc}
+@media (pointer:coarse),(max-width:700px){.touch-ui{display:block}.hint{display:none}.frame{border-radius:11px}.label{top:0}}
+@media (orientation:portrait) and (max-width:700px){.shell{width:100vw;height:min(75vh,133.333vw);padding:8px}.frame{padding:7px}.pad{transform:scale(.85);transform-origin:bottom left}.actions{transform:scale(.85);transform-origin:bottom right}}
+</style>
+</head>
+<body>
+<main class="shell" aria-label="A Lenda de Mía, jogo de aventura retrô">
+  <div class="hint">SETAS / WASD MOVER · Z ATACAR · X INTERAGIR · ENTER INICIAR</div>
+  <div class="frame"><span class="label">MÍA · 8-BIT ADVENTURE</span><div class="screen"><canvas id="game" width="320" height="240" aria-label="Jogo A Lenda de Mía"></canvas>
+    <div class="touch-ui" aria-hidden="true"><div class="pad"><div class="tbtn up" data-key="ArrowUp">▲</div><div class="tbtn down" data-key="ArrowDown">▼</div><div class="tbtn left" data-key="ArrowLeft">◀</div><div class="tbtn right" data-key="ArrowRight">▶</div></div><div class="actions"><div class="tbtn interact" data-key="KeyX">X</div><div class="tbtn attack" data-key="KeyZ">✦</div></div></div>
+  </div></div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
